@@ -47,7 +47,7 @@ footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid va
   <div class="brand"><div class="logo">🚘</div><span>اتوگالری <span class="accent">جهانی</span></span></div>
   <div class="actions">
     <button class="btn" id="favoritesBtn">♥ علاقه‌مندی‌ها</button>
-    <button class="btn" id="loginBtn">ورود با گوگل</button>
+    <button class="btn" id="loginBtn">ورود مدیر</button>
     <button class="btn primary" id="adminBtn">پنل مدیریت</button>
   </div>
 </div></header>
@@ -73,7 +73,7 @@ footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid va
 
 <div class="overlay" id="detailsOverlay"><div class="modal"><div class="modal-head"><h2 id="detailTitle"></h2><button class="close" data-close="detailsOverlay">×</button></div><div id="detailContent"></div></div></div>
 <div class="overlay" id="adminOverlay"><div class="modal"><div class="modal-head"><h2>پنل مدیریت خودروها</h2><button class="close" data-close="adminOverlay">×</button></div>
-<div class="notice" id="adminNotice">برای افزودن خودرو، فرم را تکمیل کن. تغییرات این نسخه در همین مرورگر ذخیره می‌شود؛ برای ذخیره ابری باید Firebase تنظیم و قوانین دسترسی آن بررسی شود.</div>
+<div class="notice" id="adminNotice">پنل مدیریت فقط برای حساب مدیر فعال است. اطلاعات و تصاویر در فضای ابری ذخیره می‌شوند.</div>
 <form id="carForm" class="form-grid">
 <input class="field" name="name" placeholder="نام خودرو" required>
 <input class="field" name="brand" placeholder="برند" required>
@@ -83,9 +83,12 @@ footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid va
 <input class="field" name="power" placeholder="قدرت موتور">
 <input class="field" name="fuel" placeholder="نوع سوخت">
 <input class="field" name="gear" placeholder="گیربکس">
-<input class="field wide" name="image" placeholder="آدرس مستقیم تصویر (اختیاری)">
+<label class="wide">عکس اصلی خودرو <input class="field" name="photoMain" type="file" accept="image/*"></label>
+<label>عکس نمای جلو <input class="field" name="photoFront" type="file" accept="image/*"></label>
+<label>عکس نمای عقب <input class="field" name="photoRear" type="file" accept="image/*"></label>
+<label class="wide">عکس کابین و داشبورد <input class="field" name="photoInterior" type="file" accept="image/*"></label>
 <textarea class="field wide" name="description" rows="4" placeholder="تاریخچه و توضیحات خودرو"></textarea>
-<button class="btn primary wide" type="submit">افزودن خودرو</button>
+<button class="btn primary wide" id="saveCarBtn" type="submit">افزودن خودرو</button><button class="btn wide" id="cancelEditBtn" type="button" style="display:none">لغو ویرایش</button>
 </form><hr style="border-color:var(--line);margin:18px 0"><div id="adminList"></div></div></div>
 
 <script>
@@ -180,8 +183,10 @@ const seedCars = [
 ];
 const $=s=>document.querySelector(s), fa=n=>Number(n).toLocaleString('fa-IR');
 let cars=[...seedCars], activeCat='', onlyFav=false, favorites=new Set(JSON.parse(localStorage.getItem('ag_favs')||'[]')), currentUser=null;
-try{const saved=JSON.parse(localStorage.getItem('ag_cars')||'[]');cars=[...seedCars,...saved]}catch(e){}
-function saveCars(){localStorage.setItem('ag_cars',JSON.stringify(cars.filter(c=>!seedCars.some(s=>s.id===c.id))))}
+let firestore=null, storage=null, editingCarId=null, cloudCars=[];
+function isAdmin(){return !!currentUser && currentUser.email==='tahamoradigilmolk@gmail.com'}
+function setCarsFromCloud(items){cloudCars=items;cars=[...seedCars,...cloudCars];updateBrands();render();if($('#adminOverlay').classList.contains('show'))renderAdmin()}
+function saveCars(){/* خودروهای مدیر در Firestore ذخیره می‌شوند. */}
 function updateBrands(){const sel=$('#brandFilter'),old=sel.value;sel.innerHTML='<option value="">همه برندها</option>'+[...new Set(cars.map(c=>c.brand))].sort().map(b=>`<option>${esc(b)}</option>`).join('');sel.value=old}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){
@@ -235,6 +240,12 @@ async function findCommonsGalleryImage(query){
 }
 async function loadDetailGallery(c){
  const gallery=$('#detailGallery');if(!gallery)return;
+ const uploaded=[c.imageUrls?.front||c.imageUrls?.main||c.image||'',c.imageUrls?.rear||'',c.imageUrls?.interior||''];
+ const labels=['نمای جلو','نمای عقب','فضای داخلی'];
+ if(uploaded.some(Boolean)){
+  [...gallery.children].forEach((target,i)=>{const url=uploaded[i];target.innerHTML=url?`<a href="${esc(url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(url)}" alt="${esc(c.name+' '+labels[i])}"></a><figcaption>${labels[i]} · تصویر ثبت‌شده</figcaption>`:`<div class="gallery-wait">هنوز عکسی ثبت نشده</div><figcaption>${labels[i]}</figcaption>`});
+  return;
+ }
  const base=(c.imageSearch||imageSearchNames[c.id]||(c.brand+' '+c.name+' car')).replace(/\\s+/g,' ').trim();
  const angles=[['front view','نمای جلو'],['rear view','نمای عقب'],['interior dashboard','فضای داخلی']];
  await Promise.all(angles.map(async([suffix,label],i)=>{
@@ -264,42 +275,114 @@ document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{
 ['search','brandFilter','fuelFilter','sort'].forEach(id=>$('#'+id).addEventListener('input',render));
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;activeCat=b.dataset.cat;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));onlyFav=false;render()});
 $('#favoritesBtn').onclick=()=>{onlyFav=!onlyFav;render();$('#favoritesBtn').textContent=onlyFav?'نمایش همه خودروها':'♥ علاقه‌مندی‌ها'};
-function renderAdmin(){const can=currentUser&&currentUser.email==='tahamoradigilmolk@gmail.com';$('#adminNotice').textContent=can?'وارد حساب مدیر شده‌ای. می‌توانی خودروهای افزوده‌شده در این مرورگر را حذف کنی.':'برای امنیت، افزودن و حذف خودرو در این نسخه فقط به‌صورت محلی انجام می‌شود. برای پنل ابری امن، باید قوانین Firebase تنظیم شود.';$('#adminList').innerHTML=cars.filter(c=>!seedCars.some(s=>s.id===c.id)).map(c=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:9px;border-bottom:1px solid var(--line)"><span>${esc(c.name)}</span><button class="btn" onclick="removeCar('${esc(c.id)}')">حذف</button></div>`).join('')||'<p class="muted">هنوز خودرویی از پنل اضافه نشده است.</p>'}
-$('#adminBtn').onclick=()=>{renderAdmin();openModal('adminOverlay')};
-$('#carForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),c=Object.fromEntries(f.entries());c.id='custom-'+Date.now();c.year=Number(c.year);cars.push(c);saveCars();updateBrands();render();renderAdmin();e.target.reset();alert('خودرو اضافه شد. در همین مرورگر ذخیره شد.')};
-function removeCar(id){cars=cars.filter(c=>c.id!==id);saveCars();updateBrands();render();renderAdmin()}
+function renderAdmin(){
+ const can=isAdmin();
+ $('#adminNotice').textContent=can?'وارد حساب مدیر شده‌ای. خودروها و تصاویر پس از ذخیره برای همه کاربران نمایش داده می‌شوند.':'برای مدیریت باید با حساب مدیر وارد شوی.';
+ $('#carForm').style.display=can?'grid':'none';
+ $('#adminList').innerHTML=can?(cloudCars.map(c=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px;border-bottom:1px solid var(--line)"><span>${esc(c.name)}</span><span><button class="btn" onclick="editCar('${esc(c.id)}')">ویرایش</button> <button class="btn" onclick="removeCar('${esc(c.id)}')">حذف</button></span></div>`).join('')||'<p class="muted">هنوز خودرویی اضافه نشده است.</p>'):'<p class="muted">دسترسی مدیریت فقط برای حساب مدیر است.</p>';
+}
+function resetCarForm(){editingCarId=null;$('#carForm').reset();$('#saveCarBtn').textContent='افزودن خودرو';$('#cancelEditBtn').style.display='none'}
+$('#cancelEditBtn').onclick=resetCarForm;
+$('#adminBtn').onclick=()=>{if(!isAdmin()){alert('فقط حساب مدیر اجازه ورود دارد.');return}renderAdmin();openModal('adminOverlay')};
+window.editCar=id=>{if(!isAdmin())return;const c=cloudCars.find(x=>x.id===id);if(!c)return;editingCarId=id;const form=$('#carForm');['name','brand','year','category','engine','power','fuel','gear','description'].forEach(k=>{if(form.elements[k])form.elements[k].value=c[k]||''});$('#saveCarBtn').textContent='ذخیره تغییرات';$('#cancelEditBtn').style.display='block';form.scrollIntoView({behavior:'smooth',block:'start'})};
+async function uploadCarPhoto(file,carId,kind){if(!file)return null;if(!file.type.startsWith('image/'))throw new Error('فقط فایل تصویری مجاز است.');if(file.size>5*1024*1024)throw new Error('حجم هر عکس باید کمتر از ۵ مگابایت باشد.');const ref=storage.ref().child(`cars/${carId}/${kind}-${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`);const snap=await ref.put(file,{contentType:file.type});return await snap.ref.getDownloadURL()}
+$('#carForm').onsubmit=async e=>{
+ e.preventDefault();if(!isAdmin()||!firestore||!storage){alert('ابتدا با حساب مدیر وارد شو و مطمئن شو سرویس‌های Firestore و Storage فعال هستند.');return}
+ const form=e.target, f=new FormData(form), id=editingCarId||('custom-'+Date.now());const old=cloudCars.find(x=>x.id===id)||{};
+ const c={id,name:f.get('name').trim(),brand:f.get('brand').trim(),year:Number(f.get('year')),category:f.get('category').trim(),engine:f.get('engine')||'',power:f.get('power')||'',fuel:f.get('fuel')||'',gear:f.get('gear')||'',description:f.get('description')||'',imageUrls:{...(old.imageUrls||{})}};
+ const btn=$('#saveCarBtn');btn.disabled=true;btn.textContent='در حال ذخیره…';
+ try{
+  for(const [field,kind] of [['photoMain','main'],['photoFront','front'],['photoRear','rear'],['photoInterior','interior']]){const file=form.elements[field].files[0];if(file)c.imageUrls[kind]=await uploadCarPhoto(file,id,kind)}
+  c.image=c.imageUrls.main||c.imageUrls.front||old.image||'';
+  await firestore.collection('cars').doc(id).set({...c,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+  resetCarForm();alert('خودرو با موفقیت در فضای ابری ذخیره شد.');
+ }catch(err){console.error(err);alert('ذخیره انجام نشد: '+(err.message||'تنظیمات Firebase را بررسی کن.'))}
+ finally{btn.disabled=false;btn.textContent=editingCarId?'ذخیره تغییرات':'افزودن خودرو'}
+};
+async function removeCar(id){if(!isAdmin()||!firestore)return;if(!confirm('این خودرو از فهرست همه کاربران حذف شود؟'))return;try{await firestore.collection('cars').doc(id).delete()}catch(e){alert('حذف انجام نشد: '+e.message)}}
 window.showDetails=showDetails;window.toggleFav=toggleFav;window.removeCar=removeCar;
 
-// Firebase Google Authentication: initialize at startup, restore sessions, and handle redirect results.
+// Firebase Email/Password for the sole admin; all visitors use anonymous auth.
 const firebaseConfig={apiKey:"AIzaSyBapKyjX0fLTWWESe_6YqYZFS3tHfZvhBQ",authDomain:"khodro-58afd.firebaseapp.com",projectId:"khodro-58afd",storageBucket:"khodro-58afd.firebasestorage.app",messagingSenderId:"477618116369",appId:"1:477618116369:web:fe8b6fb82feea57fc3deb0"};
 function loadScript(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error('بارگذاری کتابخانه Firebase ناموفق بود'));document.head.appendChild(s)})}
 let authInstance=null;
+let carsUnsubscribe=null;
+function showAuthError(err){
+ console.error('Firebase authentication:',err);
+ const messages={
+  'auth/invalid-email':'فرمت ایمیل درست نیست.',
+  'auth/user-not-found':'حساب مدیر پیدا نشد.',
+  'auth/wrong-password':'رمز عبور اشتباه است.',
+  'auth/invalid-credential':'ایمیل یا رمز عبور اشتباه است.',
+  'auth/too-many-requests':'تلاش‌های زیاد انجام شده؛ کمی بعد دوباره امتحان کن.',
+  'auth/operation-not-allowed':'ورود با ایمیل/رمز یا ورود ناشناس در Firebase فعال نیست.',
+  'auth/network-request-failed':'اتصال اینترنت را بررسی کن.'
+ };
+ alert('ورود انجام نشد: '+(messages[err.code]||err.message||'خطای نامشخص'));
+}
+function startCarsListener(){
+ if(!firestore||carsUnsubscribe)return;
+ carsUnsubscribe=firestore.collection('cars').onSnapshot(snapshot=>{
+  setCarsFromCloud(snapshot.docs.map(d=>({...d.data(),id:d.id})));
+ },err=>{
+  console.error('Firestore listener:',err);
+  alert('دریافت خودروهای ابری ممکن نشد. قوانین خواندن Firestore را بررسی کن.');
+ });
+}
 async function initFirebaseAuth(){
  try{
-  if(!window.firebase){await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js')}
+  if(!window.firebase){
+   await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+   await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');
+   await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js');
+   await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js');
+  }
   if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
   authInstance=firebase.auth();
+  firestore=firebase.firestore();
+  storage=firebase.storage();
   await authInstance.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
-  authInstance.onAuthStateChanged(user=>{currentUser=user||null;$('#loginBtn').textContent=user?('خروج · '+(user.displayName||'حساب گوگل')):'ورود با گوگل';renderAdmin()});
-  authInstance.getRedirectResult().catch(err=>{console.error('Google redirect result:',err);$('#loginBtn').textContent='ورود با گوگل';});
- }catch(err){console.error('Firebase initialization:',err);$('#loginBtn').title='Firebase آماده نشد؛ تنظیمات ورود را بررسی کنید'}
+  authInstance.onAuthStateChanged(async user=>{
+   currentUser=user||null;
+   $('#loginBtn').textContent=isAdmin()?'خروج مدیر':'ورود مدیر';
+   $('#adminBtn').style.display=isAdmin()?'inline-flex':'none';
+   renderAdmin();
+   startCarsListener();
+   if(!user){
+    try{await authInstance.signInAnonymously();}
+    catch(err){console.error('Anonymous sign-in failed:',err);alert('ورود ناشناس انجام نشد. تنظیم Anonymous در Firebase را بررسی کن.');}
+   }
+  });
+  if(!authInstance.currentUser){
+   await authInstance.signInAnonymously();
+  }
+ }catch(err){
+  console.error('Firebase initialization:',err);
+  $('#loginBtn').disabled=false;
+  alert('اتصال به Firebase برقرار نشد: '+(err.message||'تنظیمات پروژه را بررسی کن.'));
+ }
 }
 $('#loginBtn').onclick=async()=>{
- const btn=$('#loginBtn');btn.disabled=true;
+ const btn=$('#loginBtn');
+ if(!authInstance){alert('Firebase هنوز بارگذاری نشده؛ چند لحظه صبر کن و دوباره بزن.');return;}
+ if(isAdmin()){
+  try{await authInstance.signOut();currentUser=null;$('#adminBtn').style.display='none';renderAdmin();}
+  catch(err){showAuthError(err);}
+  return;
+ }
+ const email=prompt('ایمیل حساب مدیر را وارد کن:','');
+ if(email===null)return;
+ const password=prompt('رمز عبور حساب مدیر را وارد کن:');
+ if(password===null)return;
+ btn.disabled=true;
  try{
-  if(!authInstance)await initFirebaseAuth();
-  if(!authInstance)throw new Error('Firebase Auth در دسترس نیست');
-  if(authInstance.currentUser){await authInstance.signOut();currentUser=null;btn.textContent='ورود با گوگل';renderAdmin();return}
-  const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
-  // Use popup first; if the mobile browser blocks it, try a full-page redirect.
-  try{const result=await authInstance.signInWithPopup(provider);currentUser=result.user;btn.textContent='خروج · '+(currentUser.displayName||'حساب گوگل');renderAdmin();alert('ورود گوگل با موفقیت انجام شد.')}catch(err){
-   if(err.code==='auth/popup-blocked'){await authInstance.signInWithRedirect(provider);return}
-   throw err;
-  }
- }catch(err){console.error('Google sign-in:',err);let msg='ورود انجام نشد. ';if(err.code==='auth/unauthorized-domain')msg+='دامنه سایت در Firebase مجاز نشده است.';else if(err.code==='auth/operation-not-allowed')msg+='ورود Google در Firebase فعال نیست.';else if(err.code==='auth/invalid-api-key')msg+='کلید Firebase معتبر نیست.';else msg+=err.message||'تنظیمات Firebase را بررسی کن.';alert(msg+'\nدامنه مجاز باید tahamoradigilmolk-bit.github.io باشد.');}
- finally{btn.disabled=false}
+  await authInstance.signInWithEmailAndPassword(email.trim(),password);
+  alert('ورود مدیر با موفقیت انجام شد.');
+ }catch(err){showAuthError(err);}
+ finally{btn.disabled=false;}
 };
+
 initFirebaseAuth();
-updateBrands();render();
+updateBrands();render();$('#adminBtn').style.display='none';
 </script>
 </body></html>
