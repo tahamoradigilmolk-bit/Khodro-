@@ -47,8 +47,9 @@ footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid va
   <div class="brand"><div class="logo">🚘</div><span>اتوگالری <span class="accent">جهانی</span></span></div>
   <div class="actions">
     <button class="btn" id="favoritesBtn">♥ علاقه‌مندی‌ها</button>
-    <button class="btn" id="loginBtn">ورود مدیر</button>
-    <button class="btn primary" id="adminBtn">پنل مدیریت</button>
+    <button class="btn" id="loginBtn" type="button">ورود مدیریت</button>
+    <button class="btn" id="anonymousBtn" type="button">ورود ناشناس</button>
+    <button class="btn primary" id="adminBtn" type="button" style="display:none">پنل مدیریت</button>
   </div>
 </div></header>
 <main>
@@ -342,32 +343,38 @@ async function initFirebaseAuth(){
   firestore=firebase.firestore();
   storage=firebase.storage();
   await authInstance.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+
   authInstance.onAuthStateChanged(async user=>{
    currentUser=user||null;
-   $('#loginBtn').textContent=isAdmin()?'خروج مدیر':'ورود مدیر';
-   $('#adminBtn').style.display=isAdmin()?'inline-flex':'none';
+   const admin=isAdmin();
+   $('#loginBtn').textContent=admin?'خروج مدیریت':'ورود مدیریت';
+   $('#anonymousBtn').textContent=user && user.isAnonymous?'وضعیت: ناشناس':'ورود ناشناس';
+   $('#adminBtn').style.display=admin?'inline-flex':'none';
    renderAdmin();
    startCarsListener();
+   // هر بازدیدکننده‌ای که وارد حساب نشده باشد، به‌صورت ناشناس وارد می‌شود.
    if(!user){
     try{await authInstance.signInAnonymously();}
-    catch(err){console.error('Anonymous sign-in failed:',err);alert('ورود ناشناس انجام نشد. تنظیم Anonymous در Firebase را بررسی کن.');}
+    catch(err){console.error('Anonymous sign-in failed:',err);alert('ورود ناشناس انجام نشد. در Firebase بخش Authentication > Sign-in method، گزینه Anonymous را فعال کن.');}
    }
   });
-  if(!authInstance.currentUser){
-   await authInstance.signInAnonymously();
-  }
  }catch(err){
   console.error('Firebase initialization:',err);
   $('#loginBtn').disabled=false;
+  $('#anonymousBtn').disabled=false;
   alert('اتصال به Firebase برقرار نشد: '+(err.message||'تنظیمات پروژه را بررسی کن.'));
  }
 }
+
+// ورود مدیر فقط با حساب مشخص‌شده
 $('#loginBtn').onclick=async()=>{
+ if(!authInstance){alert('اتصال هنوز آماده نیست؛ چند لحظه صبر کن.');return;}
  const btn=$('#loginBtn');
- if(!authInstance){alert('Firebase هنوز بارگذاری نشده؛ چند لحظه صبر کن و دوباره بزن.');return;}
  if(isAdmin()){
-  try{await authInstance.signOut();currentUser=null;$('#adminBtn').style.display='none';renderAdmin();}
+  btn.disabled=true;
+  try{await authInstance.signOut();}
   catch(err){showAuthError(err);}
+  finally{btn.disabled=false;}
   return;
  }
  const email=prompt('ایمیل حساب مدیر را وارد کن:','');
@@ -376,12 +383,33 @@ $('#loginBtn').onclick=async()=>{
  if(password===null)return;
  btn.disabled=true;
  try{
-  await authInstance.signInWithEmailAndPassword(email.trim(),password);
-  alert('ورود مدیر با موفقیت انجام شد.');
+  const credential=await authInstance.signInWithEmailAndPassword(email.trim(),password);
+  if(!credential.user || credential.user.email!=='tahamoradigilmolk@gmail.com'){
+   await authInstance.signOut();
+   alert('این حساب، حساب مدیر سایت نیست.');
+   return;
+  }
+  alert('ورود مدیریت با موفقیت انجام شد.');
  }catch(err){showAuthError(err);}
  finally{btn.disabled=false;}
 };
 
+// ورود ناشناس / بازگشت از حساب مدیر به حالت بازدیدکننده
+$('#anonymousBtn').onclick=async()=>{
+ if(!authInstance){alert('اتصال هنوز آماده نیست؛ چند لحظه صبر کن.');return;}
+ const btn=$('#anonymousBtn');
+ btn.disabled=true;
+ try{
+  if(currentUser && currentUser.isAnonymous){
+   alert('همین حالا به‌صورت ناشناس وارد سایت هستی.');
+  }else{
+   await authInstance.signOut();
+   // onAuthStateChanged پس از خروج، ورود ناشناس را خودکار انجام می‌دهد.
+   alert('درخواست ورود ناشناس انجام شد.');
+  }
+ }catch(err){showAuthError(err);}
+ finally{btn.disabled=false;}
+};
 initFirebaseAuth();
 updateBrands();render();$('#adminBtn').style.display='none';
 </script>
