@@ -47,8 +47,8 @@ footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid va
   <div class="brand"><div class="logo">🚘</div><span>اتوگالری <span class="accent">جهانی</span></span></div>
   <div class="actions">
     <button class="btn" id="favoritesBtn">♥ علاقه‌مندی‌ها</button>
-    <button class="btn" id="loginBtn" type="button">ورود مدیریت</button>
-    <button class="btn" id="anonymousBtn" type="button">ورود ناشناس</button>
+    <button class="btn" id="loginBtn" type="button">ورود مدیریت با ایمیل</button>
+    <button class="btn" id="googleBtn" type="button">ورود مدیریت با گوگل</button>
     <button class="btn primary" id="adminBtn" type="button" style="display:none">پنل مدیریت</button>
   </div>
 </div></header>
@@ -185,7 +185,7 @@ const seedCars = [
 const $=s=>document.querySelector(s), fa=n=>Number(n).toLocaleString('fa-IR');
 let cars=[...seedCars], activeCat='', onlyFav=false, favorites=new Set(JSON.parse(localStorage.getItem('ag_favs')||'[]')), currentUser=null;
 let firestore=null, storage=null, editingCarId=null, cloudCars=[];
-function isAdmin(){return !!currentUser && currentUser.email==='tahamoradigilmolk@gmail.com'}
+function isAdmin(){return !!currentUser && (currentUser.email||'').toLowerCase()==='tahamoradigilm@gmail.com'}
 function setCarsFromCloud(items){cloudCars=items;cars=[...seedCars,...cloudCars];updateBrands();render();if($('#adminOverlay').classList.contains('show'))renderAdmin()}
 function saveCars(){/* خودروهای مدیر در Firestore ذخیره می‌شوند. */}
 function updateBrands(){const sel=$('#brandFilter'),old=sel.value;sel.innerHTML='<option value="">همه برندها</option>'+[...new Set(cars.map(c=>c.brand))].sort().map(b=>`<option>${esc(b)}</option>`).join('');sel.value=old}
@@ -303,7 +303,7 @@ $('#carForm').onsubmit=async e=>{
 async function removeCar(id){if(!isAdmin()||!firestore)return;if(!confirm('این خودرو از فهرست همه کاربران حذف شود؟'))return;try{await firestore.collection('cars').doc(id).delete()}catch(e){alert('حذف انجام نشد: '+e.message)}}
 window.showDetails=showDetails;window.toggleFav=toggleFav;window.removeCar=removeCar;
 
-// Firebase Email/Password for the sole admin; all visitors use anonymous auth.
+// Firebase Email/Password and Google sign-in for the sole admin; public visitors do not need to sign in.
 const firebaseConfig={apiKey:"AIzaSyBapKyjX0fLTWWESe_6YqYZFS3tHfZvhBQ",authDomain:"khodro-58afd.firebaseapp.com",projectId:"khodro-58afd",storageBucket:"khodro-58afd.firebasestorage.app",messagingSenderId:"477618116369",appId:"1:477618116369:web:fe8b6fb82feea57fc3deb0"};
 function loadScript(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error('بارگذاری کتابخانه Firebase ناموفق بود'));document.head.appendChild(s)})}
 let authInstance=null;
@@ -316,7 +316,10 @@ function showAuthError(err){
   'auth/wrong-password':'رمز عبور اشتباه است.',
   'auth/invalid-credential':'ایمیل یا رمز عبور اشتباه است.',
   'auth/too-many-requests':'تلاش‌های زیاد انجام شده؛ کمی بعد دوباره امتحان کن.',
-  'auth/operation-not-allowed':'ورود با ایمیل/رمز یا ورود ناشناس در Firebase فعال نیست.',
+  'auth/operation-not-allowed':'روش ورود انتخاب‌شده در Firebase فعال نیست. Email/Password یا Google را در Sign-in method فعال کن.',
+  'auth/popup-blocked':'پنجره ورود گوگل مسدود شد؛ اجازه بازشدن پنجره‌ها را در مرورگر فعال کن.',
+  'auth/popup-closed-by-user':'پنجره ورود گوگل پیش از تکمیل بسته شد.',
+  'auth/account-exists-with-different-credential':'این ایمیل قبلاً با روش ورود دیگری ثبت شده؛ ابتدا روش قبلی را بررسی کن.',
   'auth/network-request-failed':'اتصال اینترنت را بررسی کن.'
  };
  alert('ورود انجام نشد: '+(messages[err.code]||err.message||'خطای نامشخص'));
@@ -347,21 +350,18 @@ async function initFirebaseAuth(){
   authInstance.onAuthStateChanged(async user=>{
    currentUser=user||null;
    const admin=isAdmin();
-   $('#loginBtn').textContent=admin?'خروج مدیریت':'ورود مدیریت';
-   $('#anonymousBtn').textContent=user && user.isAnonymous?'وضعیت: ناشناس':'ورود ناشناس';
+   $('#loginBtn').textContent=admin?'خروج مدیریت':'ورود مدیریت با ایمیل';
+   $('#googleBtn').textContent=admin?'حساب مدیر فعال است':'ورود مدیریت با گوگل';
+   $('#googleBtn').disabled=admin;
    $('#adminBtn').style.display=admin?'inline-flex':'none';
    renderAdmin();
    startCarsListener();
-   // هر بازدیدکننده‌ای که وارد حساب نشده باشد، به‌صورت ناشناس وارد می‌شود.
-   if(!user){
-    try{await authInstance.signInAnonymously();}
-    catch(err){console.error('Anonymous sign-in failed:',err);alert('ورود ناشناس انجام نشد. در Firebase بخش Authentication > Sign-in method، گزینه Anonymous را فعال کن.');}
-   }
+   // بازدیدکنندگان برای دیدن سایت نیازی به ورود ندارند؛ فقط مدیر احراز هویت می‌شود.
   });
  }catch(err){
   console.error('Firebase initialization:',err);
   $('#loginBtn').disabled=false;
-  $('#anonymousBtn').disabled=false;
+  $('#googleBtn').disabled=false;
   alert('اتصال به Firebase برقرار نشد: '+(err.message||'تنظیمات پروژه را بررسی کن.'));
  }
 }
@@ -394,19 +394,23 @@ $('#loginBtn').onclick=async()=>{
  finally{btn.disabled=false;}
 };
 
-// ورود ناشناس / بازگشت از حساب مدیر به حالت بازدیدکننده
-$('#anonymousBtn').onclick=async()=>{
+// ورود مدیر با حساب گوگل؛ فقط ایمیل مجاز می‌تواند پنل مدیریت را باز کند.
+$('#googleBtn').onclick=async()=>{
  if(!authInstance){alert('اتصال هنوز آماده نیست؛ چند لحظه صبر کن.');return;}
- const btn=$('#anonymousBtn');
+ if(isAdmin()){alert('حساب مدیر از قبل وارد شده است.');return;}
+ const btn=$('#googleBtn');
  btn.disabled=true;
  try{
-  if(currentUser && currentUser.isAnonymous){
-   alert('همین حالا به‌صورت ناشناس وارد سایت هستی.');
-  }else{
+  const provider=new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({prompt:'select_account'});
+  const credential=await authInstance.signInWithPopup(provider);
+  const email=(credential.user && credential.user.email || '').toLowerCase();
+  if(email!=='tahamoradigilm@gmail.com'){
    await authInstance.signOut();
-   // onAuthStateChanged پس از خروج، ورود ناشناس را خودکار انجام می‌دهد.
-   alert('درخواست ورود ناشناس انجام شد.');
+   alert('این حساب گوگل مجاز به مدیریت سایت نیست. با حساب مدیر وارد شو.');
+   return;
   }
+  alert('ورود مدیریت با گوگل موفق بود.');
  }catch(err){showAuthError(err);}
  finally{btn.disabled=false;}
 };
