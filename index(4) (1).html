@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0f">
+<title>اتوگالری جهانی | دانشنامه خودرو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090a0e;--panel:#12141b;--panel2:#191c25;--line:#292d38;--red:#e11d3f;--red2:#ff3657;--muted:#a3a8b5;--text:#f7f7fa;--green:#32c48d;--gold:#ffc857}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 0%,#30101a 0,transparent 28%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;touch-action:manipulation}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#090a0eeF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--red),#7f1027);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 24px #e11d3f44}.nav-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel2);color:white;padding:10px 15px;border-radius:12px;font-weight:700;min-height:44px}.btn:hover{border-color:var(--red2);filter:brightness(1.1)}.btn.primary{background:linear-gradient(135deg,var(--red),#a90e2d);border:0}.btn.ghost{background:transparent}.btn.small{padding:7px 11px;min-height:36px;font-size:13px}
+.hero{padding:64px 0 34px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px}.eyebrow{color:#ff7187;font-weight:800;letter-spacing:.3px}.hero h1{font-size:clamp(34px,5vw,62px);line-height:1.22;margin:12px 0}.hero h1 span{color:var(--red2)}.hero p{color:var(--muted);line-height:2;max-width:620px}.hero-card{min-height:270px;border:1px solid #5b2633;border-radius:25px;background:linear-gradient(135deg,#251018,#13151c 65%);display:flex;align-items:end;padding:25px;position:relative;overflow:hidden}.hero-card:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#e11d3f25;filter:blur(30px);top:-90px;left:-50px}.hero-car{font-size:110px;position:absolute;left:25px;top:28px;filter:drop-shadow(0 20px 20px #0008)}.hero-card strong{position:relative;font-size:22px}.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.stat{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:13px}.stat b{color:white;font-size:18px;margin-left:5px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:26px 0 16px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.toolbar{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:18px}.field{width:100%;background:#0b0d12;border:1px solid var(--line);color:white;border-radius:11px;padding:12px;min-height:46px;outline:none}.field:focus{border-color:var(--red2)}.field::placeholder{color:#777e8d}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.chip{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:13px}.chip.active{background:#e11d3f20;color:#ff8295;border-color:#a92b43}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.car{background:linear-gradient(180deg,#171a22,#101218);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s;min-width:0}.car:hover{transform:translateY(-4px);border-color:#873043;box-shadow:0 15px 35px #0005}.photo{height:180px;background:linear-gradient(135deg,#282d38,#141720);position:relative;display:grid;place-items:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.photo .emoji{font-size:75px;filter:drop-shadow(0 12px 14px #0008)}.tag{position:absolute;top:12px;right:12px;background:#090a0dcc;border:1px solid #ffffff24;padding:5px 9px;border-radius:8px;font-size:11px}.fav{position:absolute;top:10px;left:10px;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff33;background:#090a0dcc;color:white;font-size:18px}.fav.on{color:#ff5571}.car-body{padding:15px}.car-title{font-size:18px;font-weight:800;margin:0 0 5px}.car-sub{color:var(--muted);font-size:12px}.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}.spec{background:#ffffff07;border-radius:9px;padding:8px;font-size:12px;color:var(--muted)}.spec b{display:block;color:#fff;font-size:13px;margin-top:3px}.car-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}.price{color:#ff8194;font-weight:800;font-size:13px}.empty{grid-column:1/-1;text-align:center;padding:45px 10px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+.info-strip{margin:45px 0;background:linear-gradient(110deg,#3b101c,#17131b);border:1px solid #642438;border-radius:20px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:20px}.info-strip h3{margin:0 0 8px}.info-strip p{color:var(--muted);line-height:1.9;margin:0}.info-points{display:grid;grid-template-columns:1fr 1fr;gap:10px}.info-points div{background:#ffffff0b;padding:12px;border-radius:12px;font-size:13px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px;line-height:2}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.modal-back{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:center;justify-content:center;padding:15px}.modal-back.show{display:flex}.modal{width:min(760px,100%);max-height:90vh;overflow:auto;background:#11141c;border:1px solid #45404b;border-radius:20px;padding:22px;box-shadow:0 30px 90px #0009}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal h2{margin:0}.close{width:38px;height:38px;border-radius:10px;background:#252936;color:white;border:0;font-size:22px}.detail-hero{height:220px;border-radius:15px;background:#1c202b;display:grid;place-items:center;overflow:hidden;margin:16px 0}.detail-hero img{width:100%;height:100%;object-fit:cover}.detail-hero span{font-size:90px}.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}.detail-cell{background:#ffffff08;padding:11px;border-radius:10px;font-size:12px;color:var(--muted)}.detail-cell b{display:block;color:white;font-size:14px;margin-top:4px}.story{color:#c5c9d2;line-height:2;font-size:14px}.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-form textarea{grid-column:1/-1;min-height:90px}.notice{color:var(--muted);font-size:12px;line-height:1.8}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#252a35;color:white;border:1px solid #444;border-radius:12px;padding:12px 18px;z-index:90;display:none;max-width:90%;text-align:center}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:40px}.hero-card{min-height:210px}.toolbar{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(2,1fr)}.info-strip{grid-template-columns:1fr}}
+@media(max-width:560px){.nav{height:auto;min-height:66px;padding:10px 0}.brand{font-size:16px}.logo{width:36px;height:36px}.nav-actions .btn{font-size:12px;padding:8px 10px;min-height:39px}.hero h1{font-size:36px}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.grid{grid-template-columns:1fr 1fr;gap:10px}.photo{height:130px}.car-body{padding:11px}.car-title{font-size:15px}.specs{gap:5px}.spec{padding:6px;font-size:10px}.spec b{font-size:11px}.car-foot{align-items:stretch;flex-direction:column}.car-foot .btn{width:100%}.detail-grid{grid-template-columns:1fr 1fr}.admin-form{grid-template-columns:1fr}.admin-form textarea{grid-column:auto}.hero-car{font-size:85px}.info-points{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><span class="logo">🏎️</span><span>اتوگالری <span style="color:#ff526f">جهانی</span></span></a>
+<div class="nav-actions">
+<button class="btn ghost" id="favoritesBtn">♥ علاقه‌مندی‌ها</button>
+<button class="btn" id="loginBtn">ورود با گوگل</button>
+<button class="btn primary" id="adminBtn" style="display:none">پنل مدیریت</button>
+</div></div></header>
+<main class="wrap">
+<section class="hero">
+<div><div class="eyebrow">دانشنامه و نمایشگاه خودرو</div><h1>دنیای خودرو،<br><span>یک‌جا و کامل</span></h1>
+<p>خودروها را کشف کن، مشخصات فنی را بررسی کن و مدل‌های مختلف را کنار هم بشناس. از خودروهای محبوب ایرانی تا برندهای مطرح جهان.</p>
+<div class="stats"><div class="stat"><b id="carCount">۰</b> خودرو</div><div class="stat"><b>۲۴/۷</b> دسترسی</div><div class="stat"><b>۳۶۰°</b> شناخت خودرو</div></div></div>
+<div class="hero-card"><div class="hero-car">🏎️</div><strong>انتخاب آگاهانه، با شناخت بیشتر</strong></div>
+</section>
+<section id="catalog">
+<div class="section-head"><div><h2>کاتالوگ خودروها</h2><p>جست‌وجو و فیلتر خودروهای موردعلاقه‌ات</p></div><span class="notice" id="resultCount"></span></div>
+<div class="toolbar">
+<input class="field" id="search" placeholder="جست‌وجو: نام، برند یا موتور...">
+<select class="field" id="brandFilter"><option value="">همه برندها</option></select>
+<select class="field" id="fuelFilter"><option value="">همه سوخت‌ها</option><option>بنزینی</option><option>دوگانه‌سوز</option><option>هیبرید</option><option>برقی</option><option>دیزلی</option></select>
+<select class="field" id="sortFilter"><option value="name">مرتب‌سازی: نام</option><option value="year">جدیدترین سال</option></select>
+</div>
+<div class="chips" id="categoryChips">
+<button class="chip active" data-cat="همه">همه خودروها</button><button class="chip" data-cat="ایرانی">ایرانی</button><button class="chip" data-cat="خارجی">خارجی</button><button class="chip" data-cat="شاسی‌بلند">شاسی‌بلند</button><button class="chip" data-cat="اسپرت">اسپرت</button><button class="chip" data-cat="برقی">برقی</button>
+</div>
+<div class="grid" id="carGrid"></div>
+</section>
+<section class="info-strip"><div><h3>فقط دیدن خودرو کافی نیست!</h3><p>در صفحه هر خودرو می‌توانی با پیشینه، هدف ساخت، مشخصات فنی و جایگاه آن در بازار آشنا شوی. مشخصات ممکن است بسته به تیپ، سال ساخت و بازار عرضه متفاوت باشد؛ قبل از خرید، کاتالوگ رسمی همان مدل را بررسی کن.</p></div><div class="info-points"><div>🔎 جست‌وجوی سریع</div><div>⚙️ مشخصات فنی</div><div>📚 معرفی و تاریخچه</div><div>♥ فهرست علاقه‌مندی‌ها</div></div></section>
+</main>
+<footer><div class="wrap footer-row"><div><b style="color:white">اتوگالری جهانی</b><br>دانشنامه‌ای برای علاقه‌مندان خودرو</div><div>این وب‌سایت برای معرفی و آموزش است. قیمت‌ها و مشخصات قطعی فروش محسوب نمی‌شوند.</div><div>© <span id="yearNow"></span> اتوگالری جهانی</div></div></footer>
+<div class="modal-back" id="detailModal"><div class="modal"><div class="modal-head"><h2 id="detailTitle">مشخصات خودرو</h2><button class="close" data-close="detailModal">×</button></div><div id="detailContent"></div></div></div>
+<div class="modal-back" id="adminModal"><div class="modal"><div class="modal-head"><h2>پنل مدیریت خودروها</h2><button class="close" data-close="adminModal">×</button></div>
+<p class="notice">افزودن خودرو در این نسخه به فهرست محلی مرورگر و در صورت فعال بودن Firestore به پایگاه داده ذخیره می‌شود.</p>
+<form id="addCarForm" class="admin-form">
+<input class="field" name="name" placeholder="نام خودرو" required>
+<input class="field" name="brand" placeholder="برند" required>
+<select class="field" name="origin"><option>ایرانی</option><option>خارجی</option></select>
+<input class="field" name="category" placeholder="دسته‌بندی (سدان، شاسی‌بلند...)" value="سدان">
+<input class="field" name="year" type="number" placeholder="سال مدل">
+<input class="field" name="engine" placeholder="موتور">
+<input class="field" name="power" placeholder="قدرت موتور">
+<input class="field" name="fuel" placeholder="نوع سوخت">
+<input class="field" name="gear" placeholder="گیربکس">
+<input class="field" name="image" placeholder="نشانی مستقیم عکس (اختیاری)">
+<textarea class="field" name="description" placeholder="معرفی و تاریخچه خودرو"></textarea>
+<button class="btn primary" type="submit">افزودن خودرو</button>
+</form><hr style="border-color:var(--line);margin:20px 0"><div id="adminList"></div></div></div>
+<div id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* Firebase project configuration */
+const firebaseConfig = {
+ apiKey:"AIzaSyBapKyjX0fLTWWESe_6YqYZFS3tHfZvhBQ",
+ authDomain:"khodro-58afd.firebaseapp.com",
+ projectId:"khodro-58afd",
+ storageBucket:"khodro-58afd.firebasestorage.app",
+ messagingSenderId:"477618116369",
+ appId:"1:477618116369:web:fe8b6fb82feea57fc3deb0",
+ measurementId:"G-P6YWLQV8EB"
+};
+const ADMIN_EMAIL="tahamoradigilmolk@gmail.com"; // در صورت نیاز با ایمیل مدیر خودت جایگزین کن
+const seedCars=[
+{id:"soren-ef7",name:"سمند سورن",brand:"ایران‌خودرو",origin:"ایرانی",category:"سدان",year:1390,engine:"EF7، ۱.۷ لیتر",power:"حدود ۱۱۳ اسب‌بخار",fuel:"بنزینی",gear:"دستی",description:"سورن نسخه‌ای ارتقایافته از خانواده سمند است که با هدف ارائه طراحی ظاهری متفاوت‌تر و امکانات رفاهی بیشتر توسعه یافت. این خودرو بر پایه پلتفرم سمند ساخته شد و در بازار ایران به‌عنوان یک سدان خانوادگی شناخته می‌شود. مشخصات دقیق با سال و تیپ عرضه تغییر می‌کند.",emoji:"🚘"},
+{id:"soren-elx",name:"سمند سورن ELX",brand:"ایران‌خودرو",origin:"ایرانی",category:"سدان",year:1394,engine:"EF7 یا XU7 بسته به تیپ",power:"متفاوت بر اساس موتور",fuel:"بنزینی",gear:"دستی",description:"سورن ELX با سطح تجهیزات و طراحی متفاوت نسبت به نسخه‌های پایه عرضه شد. در طول تولید، ترکیب موتور و امکانات آن در تیپ‌ها و سال‌های مختلف یکسان نبوده است؛ بنابراین هنگام بررسی نمونه کارکرده باید کد موتور و فهرست تجهیزات همان خودرو بررسی شود.",emoji:"🚘"},
+{id:"soren-plus-petrol",name:"سورن پلاس بنزینی",brand:"ایران‌خودرو",origin:"ایرانی",category:"سدان",year:1403,engine:"EF7، ۱.۷ لیتر",power:"حدود ۱۱۳ اسب‌بخار",fuel:"بنزینی",gear:"دستی",description:"سورن پلاس به‌روزرسانی خانواده سورن با تغییرات ظاهری و تجهیزاتی است. نسخه بنزینی با موتور EF7 در بازار عرضه شده است. ارقام توان، مصرف و تجهیزات ممکن است با استاندارد آلایندگی و سال تولید تفاوت داشته باشند.",emoji:"🚘"},
+{id:"soren-plus-cng",name:"سورن پلاس دوگانه‌سوز",brand:"ایران‌خودرو",origin:"ایرانی",category:"سدان",year:1403,engine:"EF7 دوگانه‌سوز، ۱.۷ لیتر",power:"وابسته به حالت سوخت",fuel:"دوگانه‌سوز",gear:"دستی",description:"نسخه دوگانه‌سوز سورن پلاس برای استفاده از بنزین و گاز طبیعی فشرده طراحی شده است. وجود مخزن CNG و تجهیزات سوخت‌رسانی اختصاصی از تفاوت‌های مهم آن با نسخه بنزینی است. ظرفیت مخزن، توان خروجی و جزئیات فنی را باید از کارت مشخصات همان مدل سال بررسی کرد.",emoji:"🚘"},
+{id:"dena",name:"دنا",brand:"ایران‌خودرو",origin:"ایرانی",category:"سدان",year:1394,engine:"EF7، ۱.۷ لیتر",power:"حدود ۱۱۳ اسب‌بخار",fuel:"بنزینی",gear:"دستی",description:"دنا در خانواده محصولات ملی ایران‌خودرو و بر پایه پلتفرم سمند توسعه یافت. طراحی بدنه، کابین و سطح تجهیزات آن نسبت به سمند تغییر کرده و به‌عنوان سدان خانوادگی عرضه شده است.",emoji:"🚗"},
+{id:"dena-plus",name:"دنا پلاس",brand:"ایران‌خودرو",origin:"ایرانی",category:"سدان",year:1396,engine:"EF7، ۱.۷ لیتر",power:"حدود ۱۱۳ اسب‌بخار",fuel:"بنزینی",gear:"دستی",description:"دنا پلاس نسخه به‌روزشده دنا با تغییرات طراحی بیرونی و تجهیزات بیشتر است. در سال‌های بعد، نسخه‌های توربوشارژ و گیربکس‌های متفاوت نیز به خانواده آن اضافه شدند.",emoji:"🚗"},
+{id:"dena-turbo",name:"دنا پلاس توربو",brand:"ایران‌خودرو",origin:"ایرانی",category:"سدان",year:1400,engine:"EF7 توربو، ۱.۷ لیتر",power:"حدود ۱۵۰ اسب‌بخار",fuel:"بنزینی",gear:"دستی یا اتوماتیک بسته به تیپ",description:"دنا پلاس توربو از موتور EF7 مجهز به توربوشارژر استفاده می‌کند تا توان بیشتری نسبت به نسخه تنفس طبیعی ارائه دهد. نگهداری صحیح، روغن مناسب و رعایت سرویس‌های دوره‌ای در دوام موتور توربو اهمیت زیادی دارد.",emoji:"🏎️"},
+{id:"tara",name:"تارا",brand:"ایران‌خودرو",origin:"ایرانی",category:"سدان",year:1400,engine:"TU5P، ۱.۶ لیتر",power:"حدود ۱۱۳ اسب‌بخار",fuel:"بنزینی",gear:"دستی یا اتوماتیک",description:"تارا بر پایه پلتفرم توسعه‌یافته از خانواده پژو ۳۰۱ شکل گرفت و با موتور TU5P در بازار ایران عرضه شد. این خودرو در نسخه‌های دستی و اتوماتیک و با تغییرات تجهیزاتی مختلف تولید شده است.",emoji:"🚘"},
+{id:"quick",name:"کوییک",brand:"سایپا",origin:"ایرانی",category:"هاچ‌بک",year:1397,engine:"M15، ۱.۵ لیتر",power:"حدود ۸۷ اسب‌بخار",fuel:"بنزینی",gear:"دستی یا اتوماتیک CVT",description:"کوییک هاچ‌بکی شهری از سایپا است که با هدف ارائه خودرویی اقتصادی و جمع‌وجور عرضه شد. این خانواده در تیپ‌های مختلف با سطح امکانات متفاوت تولید شده است.",emoji:"🚙"},
+{id:"shahin",name:"شاهین",brand:"سایپا",origin:"ایرانی",category:"سدان",year:1400,engine:"M15 توربو، ۱.۵ لیتر در نسخه‌های اولیه",power:"وابسته به نسخه",fuel:"بنزینی",gear:"دستی یا اتوماتیک CVT",description:"شاهین سدان سایپا است که برای حضور در بخش خودروهای خانوادگی بازار ایران طراحی شد. مشخصات موتور و جعبه‌دنده در نسخه‌های مختلف آن تغییر کرده و باید بر اساس سال و تیپ بررسی شود.",emoji:"🚘"},
+{id:"207",name:"پژو ۲۰۷",brand:"ایران‌خودرو",origin:"ایرانی",category:"هاچ‌بک",year:1402,engine:"TU5 یا TU5P بسته به تیپ",power:"حدود ۱۰۵ تا ۱۱۳ اسب‌بخار",fuel:"بنزینی",gear:"دستی یا اتوماتیک",description:"پژو ۲۰۷ عرضه‌شده در ایران بر پایه خانواده پژو ۲۰۶ شکل گرفته و در تیپ‌ها و سال‌های مختلف با تغییرات ظاهری و فنی عرضه شده است. نسخه‌های پانوراما و موتور TU5P نیز در بازار دیده می‌شوند.",emoji:"🚗"},
+{id:"pride",name:"پراید ۱۳۱",brand:"سایپا",origin:"ایرانی",category:"سدان",year:1398,engine:"M13، ۱.۳ لیتر",power:"حدود ۷۱ اسب‌بخار",fuel:"بنزینی",gear:"دستی",description:"پراید از خودروهای اقتصادی و پرتعداد بازار ایران بود که در گونه‌های مختلف تولید شد. تولید آن در ایران پایان یافته، اما همچنان در بازار خودروهای کارکرده حضور دارد.",emoji:"🚗"},
+{id:"corolla",name:"تویوتا کرولا",brand:"تویوتا",origin:"خارجی",category:"سدان",year:2024,engine:"بسته به بازار: بنزینی یا هیبرید",power:"متفاوت بر اساس نسخه",fuel:"بنزینی / هیبرید",gear:"CVT یا اتوماتیک",description:"کرولا یکی از نام‌های باسابقه تویوتا در کلاس خودروهای کامپکت است. نسل‌های متعدد آن با تمرکز بر استفاده روزمره، بهره‌وری و قابلیت اطمینان توسعه یافته‌اند. مشخصات هر نسل و بازار عرضه متفاوت است.",emoji:"🚘"},
+{id:"camry",name:"تویوتا کمری",brand:"تویوتا",origin:"خارجی",category:"سدان",year:2024,engine:"بنزینی یا هیبرید بسته به بازار",power:"متفاوت بر اساس نسخه",fuel:"بنزینی / هیبرید",gear:"اتوماتیک",description:"کمری سدان خانوادگی متوسط تویوتاست که در نسل‌های مختلف با پیشرانه‌های بنزینی و هیبریدی عرضه شده است. فضای کابین، راحتی سواری و تنوع قوای محرکه از ویژگی‌های مهم این خانواده‌اند.",emoji:"🚘"},
+{id:"prius",name:"تویوتا پریوس",brand:"تویوتا",origin:"خارجی",category:"سدان",year:2023,engine:"سامانه هیبرید",power:"بسته به نسل",fuel:"هیبرید",gear:"e-CVT",description:"پریوس از مدل‌های شناخته‌شده در گسترش فناوری هیبریدی تولید انبوه است. ترکیب موتور بنزینی و موتور الکتریکی برای کاهش مصرف سوخت در رانندگی روزمره طراحی شده است.",emoji:"🚗"},
+{id:"rav4",name:"تویوتا RAV4",brand:"تویوتا",origin:"خارجی",category:"شاسی‌بلند",year:2024,engine:"بنزینی یا هیبرید",power:"بسته به تیپ",fuel:"بنزینی / هیبرید",gear:"اتوماتیک",description:"RAV4 از پیشگامان محبوب‌سازی کراس‌اوورهای جمع‌وجور شهری است. نسل‌های مختلف آن با پیشرانه‌های گوناگون و نسخه‌های دیفرانسیل جلو یا چهارچرخ محرک عرضه شده‌اند.",emoji:"🚙"},
+{id:"mustang",name:"فورد موستانگ",brand:"فورد",origin:"خارجی",category:"اسپرت",year:2024,engine:"EcoBoost یا V8 بسته به تیپ",power:"متفاوت بر اساس نسخه",fuel:"بنزینی",gear:"دستی یا اتوماتیک",description:"موستانگ از خودروهای نمادین اسپرت آمریکایی است که از دهه ۱۹۶۰ میلادی تولید می‌شود. این خانواده در نسل‌های گوناگون با موتورهای متنوع و طراحی شاخص عرضه شده است.",emoji:"🏎️"},
+{id:"911",name:"پورشه ۹۱۱",brand:"پورشه",origin:"خارجی",category:"اسپرت",year:2024,engine:"شش سیلندر تخت توربو در بسیاری از تیپ‌ها",power:"بسته به تیپ",fuel:"بنزینی",gear:"PDK یا دستی",description:"پورشه ۹۱۱ خودروی اسپرت موتورعقب پورشه است که از دهه ۱۹۶۰ تاکنون در نسل‌های متعدد توسعه یافته. حفظ فرم کلی طراحی در کنار به‌روزرسانی پیشرانه، شاسی و فناوری از ویژگی‌های آن است.",emoji:"🏎️"},
+{id:"gclass",name:"مرسدس‌بنز G کلاس",brand:"مرسدس‌بنز",origin:"خارجی",category:"شاسی‌بلند",year:2024,engine:"بنزینی یا دیزلی بسته به بازار",power:"متفاوت بر اساس تیپ",fuel:"بنزینی / دیزلی",gear:"اتوماتیک",description:"G کلاس در آغاز با ماهیت خودروی آفرودی مقاوم توسعه یافت و در گذر زمان به شاسی‌بلندی لوکس تبدیل شد؛ ساختار جعبه‌ای و توانایی خارج جاده‌ای از شناسه‌های آن است.",emoji:"🚙"},
+{id:"model3",name:"تسلا مدل ۳",brand:"تسلا",origin:"خارجی",category:"برقی",year:2024,engine:"موتور الکتریکی",power:"بسته به نسخه",fuel:"برقی",gear:"تک‌سرعته",description:"مدل ۳ سدان تمام‌برقی تسلاست که با هدف گسترش خودروهای برقی در بازار عمومی‌تر معرفی شد. برد پیمایش، توان و امکانات آن با نسخه و بازار عرضه تغییر می‌کند.",emoji:"⚡"},
+{id:"ioniq5",name:"هیوندای آیونیک ۵",brand:"هیوندای",origin:"خارجی",category:"برقی",year:2024,engine:"موتور الکتریکی",power:"بسته به نسخه",fuel:"برقی",gear:"تک‌سرعته",description:"آیونیک ۵ کراس‌اوور تمام‌برقی هیوندای بر پایه پلتفرم اختصاصی خودروهای برقی ساخته شده است. طراحی متمایز، شارژ سریع در نسخه‌های سازگار و فضای کابین منعطف از ویژگی‌های آن هستند.",emoji:"⚡"},
+{id:"civic",name:"هوندا سیویک",brand:"هوندا",origin:"خارجی",category:"سدان",year:2024,engine:"بنزینی یا هیبرید بسته به بازار",power:"متفاوت بر اساس تیپ",fuel:"بنزینی / هیبرید",gear:"CVT یا اتوماتیک",description:"سیویک از خودروهای کامپکت باسابقه هونداست که در نسل‌های مختلف به‌صورت سدان و هاچ‌بک عرضه شده. تنوع پیشرانه و تیپ‌ها در بازارهای مختلف قابل توجه است.",emoji:"🚘"},
+{id:"x5",name:"ب‌ام‌و X5",brand:"BMW",origin:"خارجی",category:"شاسی‌بلند",year:2024,engine:"بنزینی، دیزلی یا هیبرید بسته به بازار",power:"متفاوت بر اساس نسخه",fuel:"بنزینی / دیزلی / هیبرید",gear:"اتوماتیک",description:"BMW X5 از کراس‌اوورهای لوکس متوسط این برند است. این مدل در نسل‌های مختلف با فناوری‌های ایمنی، رفاهی و پیشرانه‌های متنوع توسعه یافته است.",emoji:"🚙"},
+{id:"range-rover",name:"رنج‌روور",brand:"لندرور",origin:"خارجی",category:"شاسی‌بلند",year:2024,engine:"بنزینی، دیزلی یا هیبرید",power:"متفاوت بر اساس تیپ",fuel:"بنزینی / دیزلی / هیبرید",gear:"اتوماتیک",description:"رنج‌روور ترکیبی از قابلیت‌های آفرود و امکانات لوکس است. این خانواده از دهه ۱۹۷۰ میلادی در نسل‌های مختلف تولید شده و فناوری‌های رفاهی و حرکتی آن پیوسته به‌روز شده‌اند.",emoji:"🚙"}
+];
+let cars=[...seedCars], user=null, auth=null, db=null, category="همه", onlyFav=false;
+const $=id=>document.getElementById(id);
+const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").style.display="none",3200)}
+function favorites(){try{return JSON.parse(localStorage.getItem("agw_favs")||"[]")}catch{return []}}
+function toggleFav(id){let f=favorites();f=f.includes(id)?f.filter(x=>x!==id):[...f,id];localStorage.setItem("agw_favs",JSON.stringify(f));render()}
+function imageMarkup(c,large=false){if(c.image)return `<img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.name)}" onerror="this.remove()">`;return `<span class="emoji">${escapeHtml(c.emoji||"🚘")}</span>`}
+function render(){
+ const q=$("search").value.trim().toLowerCase(),brand=$("brandFilter").value,fuel=$("fuelFilter").value,sort=$("sortFilter").value,f=favorites();
+ let list=cars.filter(c=>(category==="همه"||c.origin===category||c.category===category)&&(!onlyFav||f.includes(c.id))&&(!brand||c.brand===brand)&&(!fuel||String(c.fuel).includes(fuel))&&(!q||[c.name,c.brand,c.engine,c.category,c.description].join(" ").toLowerCase().includes(q)));
+ if(sort==="year")list.sort((a,b)=>(Number(b.year)||0)-(Number(a.year)||0));else list.sort((a,b)=>a.name.localeCompare(b.name,"fa"));
+ $("carCount").textContent=cars.length.toLocaleString("fa-IR");$("resultCount").textContent=`${list.length.toLocaleString("fa-IR")} نتیجه`;
+ $("carGrid").innerHTML=list.length?list.map(c=>`<article class="car"><div class="photo">${imageMarkup(c)}<span class="tag">${escapeHtml(c.origin)} · ${escapeHtml(c.category)}</span><button class="fav ${f.includes(c.id)?"on":""}" onclick="toggleFav('${escapeHtml(c.id)}')" aria-label="علاقه‌مندی">♥</button></div><div class="car-body"><h3 class="car-title">${escapeHtml(c.name)}</h3><div class="car-sub">${escapeHtml(c.brand)} · مدل ${escapeHtml(c.year||"نامشخص")}</div><div class="specs"><div class="spec">پیشرانه<b>${escapeHtml(c.engine||"—")}</b></div><div class="spec">سوخت<b>${escapeHtml(c.fuel||"—")}</b></div></div><div class="car-foot"><span class="price">${escapeHtml(c.power||"مشخصات متغیر")}</span><button class="btn small primary" onclick="showDetails('${escapeHtml(c.id)}')">مشاهده جزئیات</button></div></div></article>`).join(""):`<div class="empty">خودرویی با این مشخصات پیدا نشد.</div>`;
+}
+function showDetails(id){const c=cars.find(x=>x.id===id);if(!c)return;$("detailTitle").textContent=c.name;$("detailContent").innerHTML=`<div class="detail-hero">${imageMarkup(c,true)}</div><div class="detail-grid">${[["برند",c.brand],["کشور/بازار",c.origin],["سال مدل",c.year],["دسته",c.category],["موتور",c.engine],["قدرت",c.power],["سوخت",c.fuel],["گیربکس",c.gear]].map(([k,v])=>`<div class="detail-cell">${k}<b>${escapeHtml(v||"ثبت نشده")}</b></div>`).join("")}</div><h3>معرفی و پیشینه</h3><p class="story">${escapeHtml(c.description||"برای این خودرو هنوز توضیحی ثبت نشده است.")}</p><p class="notice">توجه: مشخصات این خودرو ممکن است با تیپ، سال تولید و بازار عرضه تفاوت داشته باشد. برای تصمیم خرید، اطلاعات رسمی همان تیپ را بررسی کن.</p>`;$("detailModal").classList.add("show")}
+function refreshBrands(){const current=$("brandFilter").value;const brands=[...new Set(cars.map(c=>c.brand).filter(Boolean))].sort();$("brandFilter").innerHTML='<option value="">همه برندها</option>'+brands.map(b=>`<option>${escapeHtml(b)}</option>`).join("");$("brandFilter").value=brands.includes(current)?current:""}
+function isAdmin(){return !!user&&user.email===ADMIN_EMAIL}
+function updateAuth(){const b=$("loginBtn");b.textContent=user?(user.displayName||user.email||"وارد شده"):"ورود با گوگل";$("adminBtn").style.display=isAdmin()?"inline-block":"none"}
+async function login(){try{if(!auth){toast("اتصال ورود گوگل در دسترس نیست؛ تنظیمات Firebase را بررسی کن.");return}const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){await auth.signInWithRedirect(provider)}else{await auth.signInWithPopup(provider)}}catch(e){toast("ورود انجام نشد: "+e.message)}}
+async function loadCloudCars(){if(!db)return;try{const snap=await db.collection("cars").get();if(!snap.empty){const cloud=snap.docs.map(d=>({...d.data(),id:d.id}));const ids=new Set(cloud.map(c=>c.id));cars=[...cloud,...seedCars.filter(c=>!ids.has(c.id))];refreshBrands();render()}}catch(e){console.warn(e);toast("بانک اطلاعات آنلاین هنوز در دسترس نیست؛ نمایش محلی فعال است.")}}
+async function saveCar(c){cars.unshift(c);render();refreshBrands();if(db){try{await db.collection("cars").doc(c.id).set(c);toast("خودرو اضافه و در پایگاه داده ذخیره شد.")}catch(e){toast("در مرورگر اضافه شد، اما ذخیره آنلاین ناموفق بود. قوانین Firestore را بررسی کن.")}}else toast("خودرو در همین مرورگر اضافه شد.")}
+function showAdmin(){if(!isAdmin()){toast("این بخش فقط برای حساب مدیر فعال است.");return}$("adminList").innerHTML=`<p class="notice">تعداد خودروهای فعلی: ${cars.length}</p>`+cars.map(c=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:8px;border-bottom:1px solid var(--line)"><span>${escapeHtml(c.name)}</span><button class="btn small" onclick="deleteCar('${escapeHtml(c.id)}')">حذف</button></div>`).join("");$("adminModal").classList.add("show")}
+async function deleteCar(id){if(!isAdmin()||!confirm("این خودرو حذف شود؟"))return;cars=cars.filter(c=>c.id!==id);render();showAdmin();if(db){try{await db.collection("cars").doc(id).delete()}catch(e){toast("حذف آنلاین انجام نشد؛ قوانین Firestore را بررسی کن.")}}}
+$("search").addEventListener("input",render);["brandFilter","fuelFilter","sortFilter"].forEach(id=>$(id).addEventListener("change",render));
+$("categoryChips").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;category=b.dataset.cat;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));onlyFav=false;$("favoritesBtn").classList.remove("primary");render()});
+$("favoritesBtn").onclick=()=>{onlyFav=!onlyFav;$("favoritesBtn").classList.toggle("primary",onlyFav);render();$("catalog").scrollIntoView({behavior:"smooth"})};
+$("loginBtn").onclick=()=>user?auth.signOut():login();$("adminBtn").onclick=showAdmin;
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove("show"));
+document.querySelectorAll(".modal-back").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("show")}));
+$("addCarForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin())return toast("دسترسی مدیر لازم است.");const d=Object.fromEntries(new FormData(e.target).entries());const c={...d,id:"car-"+Date.now(),year:Number(d.year)||"",emoji:"🚘"};await saveCar(c);e.target.reset();$("adminModal").classList.remove("show")});
+$("yearNow").textContent=new Date().getFullYear();
+try{if(firebaseConfig.apiKey&&firebaseConfig.projectId){firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(u=>{user=u;updateAuth()});auth.getRedirectResult().catch(e=>toast("خطای ورود گوگل: "+e.message));loadCloudCars()}}catch(e){console.warn("Firebase init:",e)}
+refreshBrands();render();updateAuth();
+</script>
+</body></html>
